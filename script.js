@@ -1,3 +1,6 @@
+const API_BASE_URL = "https://api.sharpgbs.in";
+let activeSale = null;
+
 const translations = {
   en: {
     announcement: "Free delivery across India on orders over ₹1999", new: "New In", women: "Women", men: "Men", accessories: "Accessories", journal: "Journal",
@@ -71,6 +74,7 @@ languageSelect.addEventListener("change", (event) => {
     const key = element.dataset.i18nPlaceholder;
     if (strings[key]) element.placeholder = strings[key];
   });
+  if (activeSale) applySale(activeSale);
   localStorage.setItem("Sharp GBS-language", language);
 });
 
@@ -83,8 +87,10 @@ if (savedLanguage && translations[savedLanguage]) {
 const salePoster = document.querySelector("[data-sale-poster]");
 document.querySelector("[data-sale-close]").addEventListener("click", () => salePoster.classList.add("hidden"));
 
-const countdownEnd = Date.now() + (2 * 24 * 60 * 60 * 1000) + (14 * 60 * 60 * 1000) + (36 * 60 * 1000);
+let countdownEnd = Date.now() + (2 * 24 * 60 * 60 * 1000) + (14 * 60 * 60 * 1000) + (36 * 60 * 1000);
+const countdownElement = document.querySelector(".sale-countdown");
 function updateCountdown() {
+  if (!countdownEnd) return;
   const remaining = Math.max(0, countdownEnd - Date.now());
   const days = Math.floor(remaining / 86400000);
   const hours = Math.floor((remaining % 86400000) / 3600000);
@@ -120,19 +126,13 @@ document.querySelector("[data-search-open]").addEventListener("click", openSearc
 document.querySelector("[data-search-close]").addEventListener("click", () => { closeSearch(); overlay.classList.remove("open"); });
 searchModal.querySelector("form").addEventListener("submit", (event) => { event.preventDefault(); });
 
-document.querySelectorAll(".wishlist").forEach((button) => {
-  button.addEventListener("click", () => {
-    button.classList.toggle("active");
-    button.textContent = button.classList.contains("active") ? "♥" : "♡";
-  });
-});
-
 const cartItems = [];
 const cartContainer = document.querySelector("[data-cart-items]");
 const cartCount = document.querySelector("[data-cart-count]");
 const cartTotal = document.querySelector("[data-cart-total]");
 const productDialog = document.querySelector("[data-product-dialog]");
 const detailAddButton = document.querySelector("[data-detail-add]");
+const productGrid = document.querySelector("[data-product-grid]");
 
 function renderCart() {
   cartCount.textContent = cartItems.length;
@@ -179,9 +179,86 @@ function openProductDetails(card) {
   productDialog.showModal();
 }
 
-document.querySelector("[data-product-grid]").addEventListener("click", (event) => {
+function escapeHtml(value) {
+  return String(value ?? "").replace(/[&<>"']/g, (character) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  })[character]);
+}
+
+function renderProductCards(products) {
+  productGrid.innerHTML = products.map((product) => {
+    const badge = product.badge
+      ? `<span class="badge${product.badge === "New" ? " new" : ""}">${escapeHtml(product.badge)}</span>`
+      : "";
+    return `<article class="product-card" data-category="${escapeHtml(product.category)}"
+        data-product-description="${escapeHtml(product.description)}" data-product-material="${escapeHtml(product.material)}">
+      <div class="product-image">
+        <button class="product-image-trigger" type="button" data-product-open aria-label="View ${escapeHtml(product.name)} details"></button>
+        ${badge}
+        <button class="wishlist" type="button" aria-label="Add to wishlist">♡</button>
+        <img src="${escapeHtml(product.imageUrl)}" alt="${escapeHtml(product.name)}" />
+        <button class="quick-add" type="button" data-add-cart data-i18n="quickAdd" data-name="${escapeHtml(product.name)}" data-price="${Number(product.price)}">${escapeHtml(translations[languageSelect.value].quickAdd)}</button>
+      </div>
+      <div class="product-info"><div><button class="product-title-link" type="button" data-product-open>${escapeHtml(product.name)}</button>
+        <p>${escapeHtml(product.color)}</p></div><strong>₹${Number(product.price).toLocaleString("en-IN")}</strong></div>
+    </article>`;
+  }).join("");
+}
+
+async function loadProducts() {
+  const status = document.querySelector("[data-catalog-status]");
+  try {
+    const response = await fetch(`${API_BASE_URL}/api/products`);
+    if (!response.ok) throw new Error(`Catalog request failed (${response.status}).`);
+    const products = await response.json();
+    if (!Array.isArray(products)) throw new Error("Catalog response is invalid.");
+    renderProductCards(products);
+    status.textContent = products.length ? "" : "No products are available right now.";
+  } catch (error) {
+    status.textContent = "Live catalog is unavailable. Showing featured items.";
+    console.error("Could not load live products:", error.message);
+  }
+}
+
+function applySale(sale) {
+  document.querySelector("[data-i18n='saleTitle']").textContent = sale.title;
+  document.querySelector("[data-i18n='saleCopy']").textContent = sale.description;
+  countdownEnd = sale.endsAt ? new Date(sale.endsAt).getTime() : null;
+  countdownElement.hidden = !countdownEnd;
+  if (countdownEnd) updateCountdown();
+}
+
+async function loadSale() {
+  const status = document.querySelector("[data-sale-status]");
+  try {
+    const response = await fetch(`${API_BASE_URL}/api/sale`);
+    if (!response.ok) throw new Error(`Sale request failed (${response.status}).`);
+    activeSale = await response.json();
+    if (!activeSale) {
+      salePoster.classList.add("hidden");
+      return;
+    }
+    salePoster.classList.remove("hidden");
+    applySale(activeSale);
+  } catch (error) {
+    status.textContent = "Live sale details are unavailable.";
+    console.error("Could not load live sale:", error.message);
+  }
+}
+
+productGrid.addEventListener("click", (event) => {
   const trigger = event.target.closest("[data-product-open]");
   if (trigger) openProductDetails(trigger.closest(".product-card"));
+  const wishlist = event.target.closest(".wishlist");
+  if (wishlist) {
+    wishlist.classList.toggle("active");
+    wishlist.textContent = wishlist.classList.contains("active") ? "♥" : "♡";
+  }
+  const addButton = event.target.closest("[data-add-cart]");
+  if (addButton) {
+    const image = addButton.closest(".product-card").querySelector(".product-image img").src;
+    addItemToCart({ name: addButton.dataset.name, price: Number(addButton.dataset.price), image });
+  }
 });
 
 document.querySelector("[data-product-close]").addEventListener("click", () => productDialog.close());
@@ -194,16 +271,11 @@ detailAddButton.addEventListener("click", () => {
   addItemToCart({ name, price: Number(price), image });
 });
 
-document.querySelectorAll("[data-add-cart]").forEach((button) => {
-  button.addEventListener("click", () => {
-    const image = button.closest(".product-card").querySelector(".product-image img").src;
-    addItemToCart({ name: button.dataset.name, price: Number(button.dataset.price), image });
-  });
-});
-
-const productGrid = document.querySelector("[data-product-grid]");
 document.querySelector("[data-next]").addEventListener("click", () => productGrid.scrollBy({ left: 320, behavior: "smooth" }));
 document.querySelector("[data-prev]").addEventListener("click", () => productGrid.scrollBy({ left: -320, behavior: "smooth" }));
+
+loadProducts();
+loadSale();
 
 document.querySelector("[data-newsletter]").addEventListener("submit", (event) => {
   event.preventDefault();

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="noindex, nofollow" />
     <meta name="theme-color" content="#111111" />
-    <title>Admin access — Sharpgbs</title>
+    <title>Admin login — Sharp GBS</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
@@ -13,15 +13,49 @@
   </head>
   <body class="admin-page">
     <main class="admin-shell">
-      <a class="brand admin-brand" href="/" aria-label="Sharpgbs storefront">SHARPGBS<span>.</span></a>
-      <section class="admin-locked-card" aria-labelledby="admin-title">
+      <a class="brand admin-brand" href="/" aria-label="Sharp GBS storefront">SHARPGBS<span>.</span></a>
+      <section class="admin-card" data-login-card aria-labelledby="admin-title">
         <p class="eyebrow">Store management</p>
-        <h1 id="admin-title">Admin access is locked.</h1>
-        <p>Demo access has been removed. Admin tools will stay unavailable until a secure sign-in system is connected.</p>
-        <p class="admin-lock-note">No dashboard or store controls are available without authentication.</p>
+        <h1 id="admin-title">Sign in.</h1>
+        <p class="admin-intro">Sign in to manage products, the sale poster, and orders.</p>
+        <form class="admin-form" data-login-form>
+          <label for="admin-email">Email address</label>
+          <input id="admin-email" name="email" type="email" autocomplete="username" required />
+          <label for="admin-password">Password</label>
+          <input id="admin-password" name="password" type="password" autocomplete="current-password" required />
+          <button class="admin-submit" type="submit">Sign in <span>→</span></button>
+          <p class="admin-feedback" role="status" aria-live="polite" data-login-feedback></p>
+        </form>
+        <p class="admin-security-note">Admin access is verified by the server. Login credentials are not stored in this browser.</p>
+      </section>
+
+      <section class="admin-dashboard" data-admin-dashboard hidden aria-labelledby="dashboard-title">
+        <div class="dashboard-heading">
+          <div>
+            <p class="eyebrow">Sharp GBS store management</p>
+            <h1 id="dashboard-title">Admin</h1>
+          </div>
+          <button type="button" class="dashboard-exit" data-logout>Sign out</button>
+        </div>
+        <nav class="admin-tabs" aria-label="Admin sections" data-admin-tabs>
+          <button type="button" data-tab="products" aria-selected="true">Products</button>
+          <button type="button" data-tab="sale" aria-selected="false">Sale poster</button>
+          <button type="button" data-tab="orders" aria-selected="false">Orders</button>
+        </nav>
+        <div class="admin-panel" data-admin-panel></div>
+        <p class="admin-feedback dashboard-feedback" role="status" aria-live="polite" data-dashboard-feedback></p>
       </section>
       <a class="admin-back-link" href="/">← Back to storefront</a>
-      <span class="admin-copyright">© 2026 Sharpgbs</span>
+      <span class="admin-copyright">© 2026 Sharp GBS</span>
     </main>
+
+    <dialog class="admin-editor" data-admin-editor aria-labelledby="editor-title">
+      <div class="editor-heading">
+        <h2 id="editor-title" data-editor-title></h2>
+        <button type="button" aria-label="Close editor" data-editor-close>×</button>
+      </div>
+      <form class="editor-form" data-editor-form></form>
+    </dialog>
+    <script src="admin.js"></script>
   </body>
 </html>
