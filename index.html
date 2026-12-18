@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#111111" />
+    <title>Sharp Gbs — Modern Fashion</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="announcement" data-i18n="announcement">Free delivery across India on orders over ₹1999</div>
+
+    <header class="header">
+      <button class="icon-button menu-button" type="button" aria-label="Open menu" data-menu-open>
+        <span></span><span></span>
+      </button>
+      <a class="brand" href="#" aria-label="Sharp Gbs home">SHARP GBS<span>.</span></a>
+      <nav class="nav" aria-label="Primary navigation" data-nav>
+        <button class="menu-close" type="button" aria-label="Close menu" data-menu-close>&times;</button>
+        <a href="#new" data-i18n="new">New In</a>
+        <a href="#shop" data-i18n="women">Women</a>
+        <a href="#shop" data-i18n="men">Men</a>
+        <a href="#shop" data-i18n="accessories">Accessories</a>
+        <a href="#journal" data-i18n="journal">Journal</a>
+      </nav>
+      <div class="header-actions">
+        <label class="language-select" aria-label="Language">
+          <span class="language-code" data-language-code>EN</span>
+          <select id="language" aria-label="Select language">
+            <option value="en">English</option>
+            <option value="hi">हिन्दी</option>
+            <option value="fr">Français</option>
+            <option value="de">Deutsch</option>
+            <option value="es">Español</option>
+          </select>
+        </label>
+        <button class="icon-button" type="button" aria-label="Search" data-search-open>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4 4"></path></svg>
+        </button>
+        <button class="icon-button cart-button" type="button" aria-label="Shopping bag" data-cart-open>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16l-1.2 13H5.2L4 7Z"></path><path d="M9 7V5a3 3 0 0 1 6 0v2"></path></svg>
+          <span class="cart-count" data-cart-count>0</span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-content">
+          <p class="eyebrow" data-i18n="drop">The 2026 Collection</p>
+          <h1 data-i18n="heroTitle">Define your<br />own standard.</h1>
+          <p class="hero-copy" data-i18n="heroCopy">Considered silhouettes for the way you move today.</p>
+          <a class="primary-button" href="#shop"><span data-i18n="shopNow">Shop the collection</span><b>↗</b></a>
+        </div>
+        <div class="hero-image-wrap">
+          <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1400&q=88" alt="Woman in a modern fashion look" />
+          <div class="hero-tag"><span>01</span><p data-i18n="springSummer">Spring / Summer<br />2026</p></div>
+        </div>
+      </section>
+
+      <section class="ticker" aria-label="Highlights">
+        <div>
+          <span data-i18n="ticker1">New season essentials</span><i>✦</i>
+          <span data-i18n="ticker2">Premium craftsmanship</span><i>✦</i>
+          <span data-i18n="ticker3">Designed for every day</span><i>✦</i>
+        </div>
+      </section>
+
+      <section class="sale-poster" data-sale-poster>
+        <button class="sale-close" type="button" aria-label="Close sale poster" data-sale-close>×</button>
+        <div class="sale-poster-image">
+          <img src="https://images.unsplash.com/photo-1445205170230-053b83016050?auto=format&fit=crop&w=1400&q=88" alt="Fashion sale collection" />
+        </div>
+        <div class="sale-poster-content">
+          <p class="sale-label" data-i18n="saleLabel">Limited-time sale</p>
+          <h2 data-i18n="saleTitle">The seasonal<br />edit, up to 40% off.</h2>
+          <p data-i18n="saleCopy">Selected silhouettes from the latest collection. Offer ends soon.</p>
+          <div class="sale-countdown" aria-label="Sale countdown">
+            <div><strong data-countdown-days>02</strong><span data-i18n="days">Days</span></div>
+            <div><strong data-countdown-hours>14</strong><span data-i18n="hours">Hours</span></div>
+            <div><strong data-countdown-minutes>36</strong><span data-i18n="minutes">Minutes</span></div>
+            <div><strong data-countdown-seconds>59</strong><span data-i18n="seconds">Seconds</span></div>
+          </div>
+          <a class="sale-button" href="#shop"><span data-i18n="shopSale">Shop the sale</span><b>→</b></a>
+        </div>
+      </section>
+
+      <section class="products-section" id="shop">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow" data-i18n="curated">Curated for you</p>
+            <h2 data-i18n="bestSellers">Best sellers</h2>
+          </div>
+          <div class="carousel-controls">
+            <button type="button" aria-label="Previous products" data-prev>←</button>
+            <button type="button" aria-label="Next products" data-next>→</button>
+          </div>
+        </div>
+
+        <div class="product-grid" data-product-grid>
+          <article class="product-card" data-category="Women" data-product-description="A softly structured blazer with clean tailoring and a relaxed, easy-to-layer fit." data-product-material="Premium structured cotton">
+            <div class="product-image">
+              <button class="product-image-trigger" type="button" data-product-open aria-label="View The Sculpted Blazer details"></button>
+              <span class="badge" data-i18n="bestseller">Bestseller</span>
+              <button class="wishlist" type="button" aria-label="Add to wishlist">♡</button>
+              <img src="https://images.unsplash.com/photo-1551489186-cf8726f514f0?auto=format&fit=crop&w=900&q=85" alt="Cream tailored jacket" />
+              <button class="quick-add" type="button" data-add-cart data-name="The Sculpted Blazer" data-price="6490" data-i18n="quickAdd">Quick add</button>
+            </div>
+            <div class="product-info"><div><button class="product-title-link" type="button" data-product-open>The Sculpted Blazer</button><p>Sand</p></div><strong>₹6,490</strong></div>
+          </article>
+
+          <article class="product-card" data-category="Men" data-product-description="A breathable linen shirt with a refined collar and an easy, relaxed silhouette." data-product-material="100% linen">
+            <div class="product-image">
+              <button class="product-image-trigger" type="button" data-product-open aria-label="View Relaxed Linen Shirt details"></button>
+              <span class="badge new" data-i18n="newBadge">New</span>
+              <button class="wishlist" type="button" aria-label="Add to wishlist">♡</button>
+              <img src="https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=900&q=85" alt="Modern neutral menswear" />
+              <button class="quick-add" type="button" data-add-cart data-name="Relaxed Linen Shirt" data-price="3790" data-i18n="quickAdd">Quick add</button>
+            </div>
+            <div class="product-info"><div><button class="product-title-link" type="button" data-product-open>Relaxed Linen Shirt</button><p>Chalk</p></div><strong>₹3,790</strong></div>
+          </article>
+
+          <article class="product-card" data-category="Accessories" data-product-description="A versatile everyday carryall with a clean profile and room for all your essentials." data-product-material="Premium vegan leather">
+            <div class="product-image">
+              <button class="product-image-trigger" type="button" data-product-open aria-label="View Studio Carryall details"></button>
+              <button class="wishlist" type="button" aria-label="Add to wishlist">♡</button>
+              <img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=900&q=85" alt="Premium leather handbag" />
+              <button class="quick-add" type="button" data-add-cart data-name="Studio Carryall" data-price="8990" data-i18n="quickAdd">Quick add</button>
+            </div>
+            <div class="product-info"><div><button class="product-title-link" type="button" data-product-open>Studio Carryall</button><p>Black</p></div><strong>₹8,990</strong></div>
+          </article>
+
+          <article class="product-card" data-category="Women" data-product-description="A fluid bias-cut dress that moves beautifully from daytime plans to evening occasions." data-product-material="Soft satin blend">
+            <div class="product-image">
+              <button class="product-image-trigger" type="button" data-product-open aria-label="View Bias Cut Dress details"></button>
+              <span class="badge" data-i18n="limited">Limited</span>
+              <button class="wishlist" type="button" aria-label="Add to wishlist">♡</button>
+              <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=900&q=85" alt="Elegant evening dress" />
+              <button class="quick-add" type="button" data-add-cart data-name="Bias Cut Dress" data-price="7290" data-i18n="quickAdd">Quick add</button>
+            </div>
+            <div class="product-info"><div><button class="product-title-link" type="button" data-product-open>Bias Cut Dress</button><p>Espresso</p></div><strong>₹7,290</strong></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="editorial" id="new">
+        <div class="editorial-image">
+          <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1400&q=88" alt="Fashion editorial in a city" />
+        </div>
+        <div class="editorial-content">
+          <p class="eyebrow" data-i18n="editorialEyebrow">The Sharp Gbs edit</p>
+          <h2 data-i18n="editorialTitle">Less noise.<br />More intention.</h2>
+          <p data-i18n="editorialCopy">Pieces that feel relevant now and remain part of your wardrobe for seasons to come.</p>
+          <a href="#shop" class="text-link"><span data-i18n="exploreEdit">Explore the edit</span> <b>→</b></a>
+        </div>
+      </section>
+
+      <section class="journal" id="journal">
+        <p class="eyebrow" data-i18n="journalEyebrow">Notes & stories</p>
+        <div class="journal-row">
+          <h2 data-i18n="journalTitle">From the journal</h2>
+          <a href="#" class="text-link"><span data-i18n="viewAll">View all stories</span> <b>→</b></a>
+        </div>
+        <div class="journal-grid">
+          <article>
+            <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1000&q=85" alt="Modern clothing rack" />
+            <p data-i18n="storyCategory">Style guide · 5 min</p>
+            <h3 data-i18n="storyOne">Building a wardrobe that works harder</h3>
+          </article>
+          <article>
+            <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1000&q=85" alt="Woman wearing contemporary fashion" />
+            <p data-i18n="storyCategoryTwo">People · 4 min</p>
+            <h3 data-i18n="storyTwo">Meet the makers behind our collection</h3>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <a class="brand footer-brand" href="#">Sharp GBS<span>.</span></a>
+      <div class="footer-newsletter">
+        <h2 data-i18n="newsletterTitle">Stay in the know.</h2>
+        <form data-newsletter>
+          <input type="email" required placeholder="Email address" aria-label="Email address" />
+          <button type="submit" aria-label="Subscribe">→</button>
+        </form>
+        <p data-newsletter-message></p>
+      </div>
+      <div class="footer-links">
+        <div><h3 data-i18n="shop">Shop</h3><a href="#shop">Women</a><a href="#shop">Men</a><a href="#shop">Accessories</a></div>
+        <div><h3 data-i18n="help">Help</h3><a href="#">Shipping</a><a href="#">Returns</a><a href="#">Contact</a></div>
+        <div><h3 data-i18n="follow">Follow</h3><a href="#">Instagram</a><a href="#">Pinterest</a></div>
+      </div>
+      <p class="copyright">© 2026 Sharp GBS</p>
+    </footer>
+
+    <div class="overlay" data-overlay></div>
+    <aside class="cart-drawer" aria-hidden="true" data-cart-drawer>
+      <div class="drawer-header"><h2 data-i18n="yourBag">Your bag</h2><button type="button" aria-label="Close bag" data-cart-close>×</button></div>
+      <div class="cart-items" data-cart-items><p class="empty-cart" data-i18n="emptyBag">Your bag is currently empty.</p></div>
+      <div class="drawer-footer" data-cart-footer>
+        <div><span data-i18n="subtotal">Subtotal</span><strong data-cart-total>₹0</strong></div>
+        <button type="button" class="checkout-button" data-i18n="checkout">Checkout</button>
+      </div>
+    </aside>
+
+    <div class="search-modal" data-search-modal aria-hidden="true">
+      <button type="button" aria-label="Close search" data-search-close>×</button>
+      <form><input type="search" placeholder="Search Sharp GBS" data-i18n-placeholder="search" /><button type="submit" aria-label="Submit search">→</button></form>
+    </div>
+
+    <dialog class="product-dialog" data-product-dialog aria-labelledby="product-dialog-title">
+      <button class="product-dialog-close" type="button" aria-label="Close product details" data-product-close>×</button>
+      <div class="product-dialog-image"><img data-detail-image src="" alt="" /></div>
+      <div class="product-dialog-content">
+        <p class="eyebrow" data-detail-category></p>
+        <h2 id="product-dialog-title" data-detail-name></h2>
+        <p class="product-dialog-color" data-detail-color></p>
+        <strong class="product-dialog-price" data-detail-price></strong>
+        <p class="product-dialog-description" data-detail-description></p>
+        <p class="product-dialog-material"><span data-i18n="material">Material</span>: <span data-detail-material></span></p>
+        <button class="product-dialog-add" type="button" data-detail-add data-i18n="addToBag">Add to bag</button>
+      </div>
+    </dialog>
+
+    <script src="script.js"></script>
+  </body>
+</html>
