@@ -145,6 +145,7 @@ footer { min-height: 340px; display: grid; grid-template-columns: 1fr 1.25fr 1fr
 .search-modal form button { border: 0; background: transparent; font-size: 28px; cursor: pointer; }
 
 .product-dialog { width: min(900px, calc(100% - 32px)); max-width: 900px; max-height: min(90vh, 760px); display: grid; grid-template-columns: 1fr 1fr; padding: 0; border: 0; background: var(--paper); color: var(--ink); }
+.product-dialog:not([open]) { display: none; }
 .product-dialog::backdrop { background: rgba(0,0,0,.55); }
 .product-dialog-image { min-height: 480px; background: #ebe8e1; }
 .product-dialog-image img { width: 100%; height: 100%; object-fit: cover; }
